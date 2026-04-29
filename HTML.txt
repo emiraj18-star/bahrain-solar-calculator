@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bahrain Solar Calculator</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 50px auto; padding: 20px; }
+        input, button { padding: 10px; margin: 5px; width: 100%; }
+        #result { background: #f0f0f0; padding: 20px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Bahrain Solar Savings Calculator</h1>
+    <p>Enter your monthly electricity bill:</p>
+    <input type="number" id="bill" placeholder="Monthly bill in BHD">
+    <button onclick="calculate()">Calculate</button>
+    <div id="result"></div>
+
+    <script>
+        function calculate() {
+            var bill = document.getElementById('bill').value;
+            var yearlyUse = (bill / 0.135) * 12;
+            var systemSize = yearlyUse / 900;
+            var cost = systemSize * 250;
+            var savings = bill * 12 * 0.8;
+            var payback = cost / savings;
+            
+            document.getElementById('result').innerHTML = 
+                '<h3>Results:</h3>' +
+                '<p>Recommended System: ' + systemSize.toFixed(2) + ' kWp</p>' +
+                '<p>Estimated Cost: ' + cost.toFixed(0) + ' BHD</p>' +
+                '<p>Yearly Savings: ' + savings.toFixed(0) + ' BHD</p>' +
+                '<p>Payback Period: ' + payback.toFixed(1) + ' years</p>';
+        }
+    </script>
+</body>
+</html>
